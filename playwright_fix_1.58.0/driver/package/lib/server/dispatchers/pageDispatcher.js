@@ -74,12 +74,7 @@ class PageDispatcher extends import_dispatcher.Dispatcher {
     this.addObjectListener(import_page.Page.Events.Crash, () => this._dispatchEvent("crash"));
     this.addObjectListener(import_page.Page.Events.Download, (download) => {
       //this._dispatchEvent("download", { url: download.url, suggestedFilename: download.suggestedFilename(), artifact: import_artifactDispatcher.ArtifactDispatcher.from(parentScope, download.artifact) });
-      const mainFrame = download.page().mainFrame();
-      var _page_url = ""
-
-      if(mainFrame)
-        _page_url = mainFrame.url();
-      this._dispatchEvent("download", { page_url: _page_url, url: download.url, suggestedFilename: download.suggestedFilename(), artifact: import_artifactDispatcher.ArtifactDispatcher.from(parentScope, download.artifact) });
+      this._dispatchEvent("download", { page_url: download.page_url, url: download.url, suggestedFilename: download.suggestedFilename(), artifact: import_artifactDispatcher.ArtifactDispatcher.from(parentScope, download.artifact) });
       
     });
     this.addObjectListener(import_page.Page.Events.EmulatedSizeChanged, () => this._dispatchEvent("viewportSizeChanged", { viewportSize: page.emulatedSize()?.viewport }));
